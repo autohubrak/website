@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Hub Garage | Car Repair &amp; Service in Ras Al Khaimah</title>
+<meta name="description" content="Auto Hub Garage, behind RAK Mall, Al Turfa, Ras Al Khaimah. Over 20 years of engine, transmission, bodywork, paint, AC and electrical repairs for all makes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0f12; --bg2:#14171c; --card:#1a1e24; --line:#2a2f37;
+    --text:#e9ecf1; --muted:#9aa3ae; --accent:#d4161b; --accent2:#ff3b30; --gold:#f5b942;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  .wrap{width:min(1180px,92%);margin:auto}
+  .eyebrow{color:var(--accent2);font-weight:600;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+  section{padding:96px 0}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.5rem;border-radius:6px;font-weight:600;transition:.2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  svg.i{width:20px;height:20px;flex:none}
+
+  /* nav */
+  header{position:fixed;inset:0 0 auto;z-index:50;transition:.25s}
+  header.scrolled{background:rgba(13,15,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:.6rem;font-family:"Barlow Condensed";font-weight:800;font-size:1.6rem;text-transform:uppercase}
+  .logo-mark{width:38px;height:38px;border-radius:8px;background:var(--accent);display:grid;place-items:center}
+  .logo span{color:var(--accent2)}
+  .nav ul{display:flex;gap:2rem;list-style:none;font-weight:500;font-size:.95rem}
+  .nav ul a{color:#cfd5dd}.nav ul a:hover{color:#fff}
+  .nav .btn{padding:.6rem 1.1rem}
+  @media(max-width:860px){.nav ul{display:none}}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:120px 0 80px;
+    background:linear-gradient(100deg,rgba(13,15,18,.96) 0%,rgba(13,15,18,.82) 45%,rgba(13,15,18,.35) 100%),url(images/garage-1.jpg) center/cover}
+  .hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg))}
+  .hero-inner{position:relative;z-index:1;max-width:680px}
+  .hero h1{font-size:clamp(3rem,7vw,5.6rem);margin:.6rem 0 1.2rem}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{font-size:1.15rem;color:#c9cfd7;max-width:560px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.2rem}
+  .hero-loc{margin-top:2.4rem;display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.95rem}
+
+  /* stats */
+  .stats{margin-top:-60px;position:relative;z-index:2;padding:0}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .stat{padding:1.8rem;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border:0}
+  .stat b{display:block;font-family:"Barlow Condensed";font-size:2.6rem;color:var(--gold);line-height:1}
+  .stat small{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em}
+  @media(max-width:760px){.stats-grid{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* section heads */
+  .head{max-width:640px;margin-bottom:3rem}
+  .head h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.4rem 0 .8rem}
+  .head p{color:var(--muted)}
+
+  /* services */
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+  .svc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2rem;transition:.25s;position:relative;overflow:hidden}
+  .svc::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--accent);transition:.35s}
+  .svc:hover{transform:translateY(-4px);border-color:#3a414c}
+  .svc:hover::before{width:100%}
+  .svc-icon{width:54px;height:54px;border-radius:10px;background:rgba(212,22,27,.14);color:var(--accent2);display:grid;place-items:center;margin-bottom:1.3rem}
+  .svc-icon svg{width:28px;height:28px}
+  .svc h3{font-size:1.6rem;margin-bottom:.6rem}
+  .svc p{color:var(--muted);font-size:.95rem}
+  .svc ul{list-style:none;margin-top:1rem;display:grid;gap:.35rem;font-size:.92rem;color:#c9cfd7}
+  .svc li::before{content:"›";color:var(--accent2);font-weight:700;margin-right:.5rem}
+
+  /* makes */
+  .makes{background:var(--bg2);border-block:1px solid var(--line)}
+  .makes-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+  .make{border:1px solid var(--line);border-radius:10px;padding:1.4rem .8rem;text-align:center;background:var(--card)}
+  .make b{display:block;font-family:"Barlow Condensed";font-size:1.5rem;text-transform:uppercase}
+  .make small{color:var(--muted);font-size:.78rem}
+  @media(max-width:900px){.makes-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:480px){.makes-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* about / why */
+  .about{display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
+  .about-img{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;max-height:640px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .about-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .about-badge{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--accent);padding:1rem 1.3rem;border-radius:10px;font-family:"Barlow Condensed";text-transform:uppercase;line-height:1.1}
+  .about-badge b{font-size:2.4rem;display:block}
+  .why{display:grid;gap:1.3rem;margin-top:2rem}
+  .why div{display:flex;gap:1rem}
+  .why .tick{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(245,185,66,.14);color:var(--gold);display:grid;place-items:center}
+  .why h4{font-size:1.05rem;margin-bottom:.15rem}
+  .why p{color:var(--muted);font-size:.93rem}
+  @media(max-width:900px){.about{grid-template-columns:1fr;gap:2.5rem}}
+
+  /* reviews */
+  .reviews{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%)}
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.8rem}
+  .stars{color:var(--gold);letter-spacing:.15em;margin-bottom:.8rem}
+  .rev h3{font-size:1.4rem;margin-bottom:.5rem}
+  .rev p{color:var(--muted);font-size:.95rem}
+  .rev-src{margin-top:1.6rem;color:var(--muted);font-size:.85rem;text-align:center}
+
+  /* cta band */
+  .band{padding:64px 0;background:linear-gradient(110deg,var(--accent) 0%,#8e0e12 100%)}
+  .band .wrap{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:space-between}
+  .band h2{font-size:clamp(2rem,4vw,2.9rem)}
+  .band .btn-primary{background:#fff;color:#111}
+  .band .btn-primary:hover{background:#f1f1f1}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:2rem}
+  .cards{display:grid;gap:1rem}
+  .c-card{display:flex;gap:1rem;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;transition:.2s}
+  a.c-card:hover{border-color:var(--accent)}
+  .c-card .ic{flex:none;width:46px;height:46px;border-radius:10px;background:rgba(212,22,27,.14);color:var(--accent2);display:grid;place-items:center}
+  .c-card small{color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}
+  .c-card b{display:block;font-size:1.1rem;font-weight:600}
+  .c-card span{color:var(--muted);font-size:.9rem}
+  .map{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:420px}
+  .map iframe{width:100%;height:100%;min-height:420px;border:0;filter:grayscale(.3) contrast(1.05)}
+  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.88rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.4);transition:.2s}
+  .wa:hover{transform:scale(1.08)}
+  .wa svg{width:30px;height:30px;fill:#fff}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .logo-img{height:44px;width:auto}
+  .logo-txt{display:flex;flex-direction:column;line-height:.9;font-size:1.35rem}
+  .logo-txt span{font-size:.95rem;letter-spacing:.28em;color:var(--accent2)}
+  .btn-wa{background:#25d366;color:#fff}.btn-wa:hover{background:#1fb457;transform:translateY(-2px)}
+  .hero .wrap{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:3rem}
+  .hero-logo{width:min(380px,32vw);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));position:relative;z-index:1}
+  @media(max-width:900px){.hero .wrap{flex-direction:column;align-items:flex-start}.hero-logo{width:220px}}
+  .gallery{background:var(--bg)}
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:1rem}
+  .g{position:relative;margin:0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+  .g:hover img{transform:scale(1.05)}
+  .g figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.2rem 1rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-family:"Barlow Condensed";font-size:1.3rem;text-transform:uppercase;letter-spacing:.04em}
+  .g-wide{grid-column:span 3;grid-row:span 2}
+  .g-tall{grid-row:span 2}
+  @media(max-width:760px){.bento{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.g-wide{grid-column:span 2}.g-tall:last-child{grid-column:span 2}}
+  .f-brand{display:inline-flex;align-items:center;gap:.6rem}
+  footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo">
+      <img src="images/logo-mark.png" alt="Auto Hub Garage logo" class="logo-img">
+      <span class="logo-txt">Auto Hub<span>Garage</span></span>
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#makes">Vehicles</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="tel:+971543710766" class="btn btn-primary">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Call Now
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img src="images/logo-full.png" alt="" class="hero-logo">
+    <div class="hero-inner">
+      <div class="eyebrow">Ras Al Khaimah · 20+ Years of Experience</div>
+      <h1>Bumper-to-Bumper <em>Car Care</em> You Can Trust</h1>
+      <p>From engine and transmission repairs to dent removal, paint and AC servicing, our experienced mechanics look after every make and model, at honest prices.</p>
+      <div class="hero-cta">
+        <a href="tel:+971543710766" class="btn btn-primary">
+          <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          +971 54 371 0766
+        </a>
+        <a href="https://wa.me/971543710766?text=Hi%20Auto%20Hub%20Garage%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener" class="btn btn-wa">
+          <svg class="i" viewBox="0 0 32 32" fill="currentColor"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm5.9 15.7c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.5z"/></svg>
+          WhatsApp Us</a>
+      </div>
+      <div class="hero-loc">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Behind RAK Mall, Al Turfa, Ras Al Khaimah
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><b>20+</b><small>Years Experience</small></div>
+      <div class="stat"><b>6</b><small>Vehicle Origins</small></div>
+      <div class="stat"><b>360°</b><small>Bumper-to-Bumper</small></div>
+      <div class="stat"><b>Fair</b><small>Honest Pricing</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2>Complete Automotive Services</h2>
+      <p>One workshop for everything your vehicle needs, handled by technicians with decades of hands-on experience.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h6l2 2h3v3h2v4h-2v2h-4l-2 2H8l-1-2H4v-6h3z"/><path d="M10 4h4M12 4v3"/></svg></div>
+        <h3>Mechanical &amp; Engine</h3>
+        <p>Full engine and transmission repairs, done right the first time.</p>
+        <ul><li>Engine repair &amp; overhaul</li><li>Transmission repair</li><li>Oil &amp; filter changes</li><li>General mechanical diagnostics</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9H9v-3z"/><path d="M14 7l3 3"/><path d="M5 14c-2 2-2 5-2 7 2 0 5 0 7-2"/></svg></div>
+        <h3>Bodywork &amp; Paint</h3>
+        <p>Professional denting, painting and exterior finishing that makes your car look new again.</p>
+        <ul><li>Dent removal &amp; panel repair</li><li>Full &amp; partial respray</li><li>Colour matching</li><li>Exterior finishing &amp; polish</li></ul>
+      </div>
+      <div class="svc reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6"/><path d="M9 3l3 2 3-2M9 21l3-2 3 2"/></svg></div>
+        <h3>AC &amp; Electrical</h3>
+        <p>Stay cool through the UAE summer with expert air-conditioning care.</p>
+        <ul><li>Car AC servicing &amp; repair</li><li>Gas refill &amp; leak checks</li><li>Electrical fault finding</li><li>Routine maintenance</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="makes" class="makes">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">All Makes Welcome</div>
+      <h2>We Service Every Vehicle</h2>
+      <p>Whatever you drive, our team has the experience to diagnose and repair it.</p>
+    </div>
+    <div class="makes-grid reveal">
+      <div class="make"><b>German</b><small>Precision engineering</small></div>
+      <div class="make"><b>American</b><small>Trucks, SUVs &amp; sedans</small></div>
+      <div class="make"><b>GCC</b><small>Regional specs</small></div>
+      <div class="make"><b>Japanese</b><small>Reliable everyday cars</small></div>
+      <div class="make"><b>Chinese</b><small>New-generation brands</small></div>
+      <div class="make"><b>Italian</b><small>Performance &amp; style</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-img reveal">
+      <img src="images/mechanic.jpg" alt="Auto Hub Garage mechanic working on an engine">
+      <div class="about-badge"><b>20+</b>Years in the trade</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">Why Auto Hub</div>
+      <h2 style="font-size:clamp(2.2rem,4.5vw,3.4rem);margin:.4rem 0 1rem">Experience You Can Feel on the Road</h2>
+      <p style="color:var(--muted)">For over two decades, Auto Hub Garage has kept Ras Al Khaimah moving. Our spacious workshop behind RAK Mall handles everything from a quick oil change to a full respray, all under one roof.</p>
+      <div class="why">
+        <div><span class="tick">✓</span><div><h4>Experienced, supportive mechanics</h4><p>Skilled technicians who explain the work and keep you informed.</p></div></div>
+        <div><span class="tick">✓</span><div><h4>Attentive vehicle care</h4><p>Your car is treated with care from drop-off to pick-up.</p></div></div>
+        <div><span class="tick">✓</span><div><h4>Cost-friendly pricing</h4><p>Quality work at fair, transparent prices with no surprises.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Inside the Workshop</div>
+      <h2>Real Work, Real Results</h2>
+      <p>A look at what happens every day in our garage behind RAK Mall.</p>
+    </div>
+    <div class="bento">
+      <figure class="g g-wide reveal"><img src="images/garage-1.jpg" alt="Spacious covered workshop with cars in for paint and repair" loading="lazy"><figcaption>Bodywork &amp; Paint Bay</figcaption></figure>
+      <figure class="g g-tall reveal"><img src="images/engine-overhaul.jpg" alt="Mechanic rebuilding a V6 engine under a car on the lift" loading="lazy"><figcaption>Engine Overhaul</figcaption></figure>
+      <figure class="g g-tall reveal"><img src="images/paint-prep.jpg" alt="Car masked and primed ready for a respray" loading="lazy"><figcaption>Paint Preparation</figcaption></figure>
+      <figure class="g g-tall reveal"><img src="images/mechanic.jpg" alt="Technician fitting parts to an engine block" loading="lazy"><figcaption>Precision Mechanical Work</figcaption></figure>
+    </div>
+    <div style="text-align:center;margin-top:2.2rem">
+      <a href="https://www.instagram.com/autohubrak" target="_blank" rel="noopener" class="btn btn-ghost">
+        <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        More on Instagram @autohubrak</a>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Customer Feedback</div>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="stars">★★★★★</div><h3>Supportive Team</h3><p>Customers regularly mention how helpful and supportive our mechanics are throughout every job.</p></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><h3>Experienced Hands</h3><p>Reviewers highlight the depth of experience across engine, body and AC work.</p></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><h3>Great Value</h3><p>Repeatedly praised for cost-friendly pricing without cutting corners.</p></div>
+    </div>
+    <p class="rev-src">Highlights from customer reviews on 2GIS and Peeptown.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Need your car checked today?</h2>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap">
+      <a href="tel:+971543710766" class="btn btn-primary">Call +971 54 371 0766</a>
+      <a href="https://wa.me/971543710766?text=Hi%20Auto%20Hub%20Garage%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Visit or Call</div>
+      <h2>Get in Touch</h2>
+      <p>Drop by the workshop or give us a call. We're happy to help.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="cards reveal">
+        <a class="c-card" href="https://www.google.com/maps/place/Auto+Hub+Garage/@25.7666457,55.9626783,17z" target="_blank" rel="noopener">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><small>Address</small><b>Auto Hub Garage</b><span>Behind RAK Mall, Al Turfa<br>Ras Al Khaimah, United Arab Emirates</span></div>
+        </a>
+        <a class="c-card" href="tel:+971543710766">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></span>
+          <div><small>Mobile</small><b>+971 54 371 0766</b><span>Tap to call</span></div>
+        </a>
+        <a class="c-card" href="tel:+97175011688">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><small>Landline</small><b>(07) 501 1688</b><span>+971 7 501 1688</span></div>
+        </a>
+        <a class="c-card" href="https://wa.me/971543710766?text=Hi%20Auto%20Hub%20Garage%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.3-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+          <div><small>WhatsApp</small><b>054 371 0766</b><span>Chat directly for quotes &amp; bookings</span></div>
+        </a>
+        <a class="c-card" href="mailto:autohubrak@gmail.com">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+          <div><small>Email</small><b>autohubrak@gmail.com</b><span>We reply quickly</span></div>
+        </a>
+        <a class="c-card" href="https://www.instagram.com/autohubrak" target="_blank" rel="noopener">
+          <span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+          <div><small>Instagram</small><b>@autohubrak</b><span>See our latest work</span></div>
+        </a>
+      </div>
+      <div class="map reveal">
+        <iframe title="Auto Hub Garage location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Auto%20Hub%20Garage%4025.7666457,55.9626783&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="f-brand"><img src="images/logo-mark.png" alt="" height="34"> © <span id="yr"></span> Auto Hub Garage · <span lang="ar">كراج أوتو هب</span> · Ras Al Khaimah, UAE</span>
+    <span>054 371 0766 · 07 501 1688 · <a href="mailto:autohubrak@gmail.com">autohubrak@gmail.com</a> · <a href="https://www.instagram.com/autohubrak" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/971543710766?text=Hi%20Auto%20Hub%20Garage%2C%20I%27d%20like%20to%20book%20a%20service." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c0-.2-.3-.3-.6-.5z"/></svg>
+</a>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const hdr = document.querySelector('header');
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 40));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
